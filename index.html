@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COLORLAB · 视觉工具站</title>
+<meta name="description" content="渐变、阴影、圆角、哈希、摩斯、单位换算、随机数、计时器——八款纯前端视觉与生成工具。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0f14'/><circle cx='16' cy='16' r='8' fill='none' stroke='%2300e5c0' stroke-width='2.5'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo"><span class="logo-dot"></span><strong>COLORLAB</strong><span class="logo-sub">/ VISUAL TOOLS</span></div>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="gradient">渐变</button>
+    <button class="tab" data-tab="shadow">阴影</button>
+    <button class="tab" data-tab="radius">圆角</button>
+    <button class="tab" data-tab="hash">哈希</button>
+    <button class="tab" data-tab="morse">摩斯</button>
+    <button class="tab" data-tab="unit">换算</button>
+    <button class="tab" data-tab="random">随机</button>
+    <button class="tab" data-tab="timer">计时</button>
+  </nav>
+</header>
+
+<main class="stage">
+
+  <!-- 渐变 -->
+  <section class="view active" id="view-gradient">
+    <div class="view-head"><span class="idx">01</span><h1>渐变生成器</h1><p>调节色标与角度，实时生成 CSS</p></div>
+    <div class="work">
+      <div class="preview" id="gradPreview"></div>
+      <div class="ctrl">
+        <div class="row"><label>类型</label><div class="seg"><button class="seg-btn active" data-grad-type="linear">线性</button><button class="seg-btn" data-grad-type="radial">径向</button></div></div>
+        <div class="row"><label>角度 <output id="gradAngleOut">135°</output></label><input type="range" id="gradAngle" min="0" max="360" value="135"></div>
+        <div class="row"><label>起始色</label><div class="color-in"><input type="color" id="gradC1" value="#00e5c0"><span id="gradC1Hex">#00E5C0</span></div></div>
+        <div class="row"><label>结束色</label><div class="color-in"><input type="color" id="gradC2" value="#1b3a4b"><span id="gradC2Hex">#1B3A4B</span></div></div>
+        <div class="code-out"><span>CSS</span><code id="gradCode">background: linear-gradient(135deg, #00e5c0, #1b3a4b);</code><button class="cp" data-copy="gradCode">复制</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 阴影 -->
+  <section class="view" id="view-shadow">
+    <div class="view-head"><span class="idx">02</span><h1>阴影生成器</h1><p>四轴微调，所见即所得</p></div>
+    <div class="work">
+      <div class="preview center"><div class="shadow-box" id="shadowBox">SHADOW</div></div>
+      <div class="ctrl">
+        <div class="row"><label>X 偏移 <output id="shXOut">0px</output></label><input type="range" id="shX" min="-40" max="40" value="0"></div>
+        <div class="row"><label>Y 偏移 <output id="shYOut">16px</output></label><input type="range" id="shY" min="-40" max="60" value="16"></div>
+        <div class="row"><label>模糊 <output id="shBOut">32px</output></label><input type="range" id="shB" min="0" max="100" value="32"></div>
+        <div class="row"><label>扩散 <output id="shSOut">-8px</output></label><input type="range" id="shS" min="-30" max="40" value="-8"></div>
+        <div class="row"><label>颜色 / 透明度</label><div class="color-in"><input type="color" id="shColor" value="#00e5c0"><input type="range" id="shAlpha" min="0" max="100" value="40"><output id="shAlphaOut">0.4</output></div></div>
+        <div class="code-out"><span>CSS</span><code id="shadowCode">box-shadow: 0px 16px 32px -8px rgba(0,229,192,0.4);</code><button class="cp" data-copy="shadowCode">复制</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 圆角 -->
+  <section class="view" id="view-radius">
+    <div class="view-head"><span class="idx">03</span><h1>圆角生成器</h1><p>独立控制四角，支持联动</p></div>
+    <div class="work">
+      <div class="preview center"><div class="radius-box" id="radiusBox">RADIUS</div></div>
+      <div class="ctrl">
+        <div class="row"><label class="link-row">四角联动 <input type="checkbox" id="radLink" checked></label></div>
+        <div class="grid4">
+          <div class="mini"><label>左上</label><input type="range" class="rad" data-corner="tl" min="0" max="120" value="40"><output class="rad-out" data-corner="tl">40</output></div>
+          <div class="mini"><label>右上</label><input type="range" class="rad" data-corner="tr" min="0" max="120" value="40"><output class="rad-out" data-corner="tr">40</output></div>
+          <div class="mini"><label>右下</label><input type="range" class="rad" data-corner="br" min="0" max="120" value="40"><output class="rad-out" data-corner="br">40</output></div>
+          <div class="mini"><label>左下</label><input type="range" class="rad" data-corner="bl" min="0" max="120" value="40"><output class="rad-out" data-corner="bl">40</output></div>
+        </div>
+        <div class="code-out"><span>CSS</span><code id="radiusCode">border-radius: 40px;</code><button class="cp" data-copy="radiusCode">复制</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 哈希 -->
+  <section class="view" id="view-hash">
+    <div class="view-head"><span class="idx">04</span><h1>哈希计算</h1><p>SHA-1 / SHA-256 / SHA-384 / SHA-512</p></div>
+    <div class="work col">
+      <div class="field"><label>输入文本</label><textarea id="hashInput" spellcheck="false" placeholder="输入任意文本，实时计算哈希"></textarea></div>
+      <div class="hash-list">
+        <div class="hash-item"><span>SHA-1</span><code id="h1">—</code><button class="cp" data-copy="h1">复制</button></div>
+        <div class="hash-item"><span>SHA-256</span><code id="h256">—</code><button class="cp" data-copy="h256">复制</button></div>
+        <div class="hash-item"><span>SHA-384</span><code id="h384">—</code><button class="cp" data-copy="h384">复制</button></div>
+        <div class="hash-item"><span>SHA-512</span><code id="h512">—</code><button class="cp" data-copy="h512">复制</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 摩斯 -->
+  <section class="view" id="view-morse">
+    <div class="view-head"><span class="idx">05</span><h1>摩斯电码</h1><p>文本与摩斯互转</p></div>
+    <div class="work">
+      <div class="field"><label>文本</label><textarea id="morseText" spellcheck="false" placeholder="输入英文文本"></textarea></div>
+      <div class="field"><label>摩斯 <button class="cp inline" id="morseToText">← 解码</button></label><textarea id="morseCode" spellcheck="false" placeholder="· − 表示点与划，空格分隔"></textarea></div>
+    </div>
+    <div class="toolbar"><button class="btn primary" id="morseEncode">编码 →</button><button class="btn" id="morseDecode">← 解码</button></div>
+  </section>
+
+  <!-- 单位换算 -->
+  <section class="view" id="view-unit">
+    <div class="view-head"><span class="idx">06</span><h1>单位换算</h1><p>长度 · 重量 · 温度 · 数据</p></div>
+    <div class="work col">
+      <div class="seg wide"><button class="seg-btn active" data-unit="length">长度</button><button class="seg-btn" data-unit="weight">重量</button><button class="seg-btn" data-unit="temp">温度</button><button class="seg-btn" data-unit="data">数据</button></div>
+      <div class="convert">
+        <div class="field"><label>数值</label><input type="text" id="unitVal" value="1"></div>
+        <div class="field"><label>从</label><select id="unitFrom"></select></div>
+        <div class="swap" id="unitSwap">⇄</div>
+        <div class="field"><label>到</label><select id="unitTo"></select></div>
+      </div>
+      <div class="big-result"><span>结果</span><strong id="unitResult">—</strong><button class="cp" data-copy="unitResult">复制</button></div>
+    </div>
+  </section>
+
+  <!-- 随机 -->
+  <section class="view" id="view-random">
+    <div class="view-head"><span class="idx">07</span><h1>随机抽取</h1><p>指定范围批量生成不重复整数</p></div>
+    <div class="work col">
+      <div class="rand-ctrl">
+        <div class="field"><label>最小值</label><input type="text" id="randMin" value="1"></div>
+        <div class="field"><label>最大值</label><input type="text" id="randMax" value="100"></div>
+        <div class="field"><label>数量</label><input type="text" id="randCount" value="10"></div>
+        <div class="field check"><label><input type="checkbox" id="randUnique" checked> 不重复</label></div>
+      </div>
+      <div class="toolbar"><button class="btn primary" id="randGo">生成随机数</button><button class="btn" id="randCopy">复制结果</button></div>
+      <div class="field"><label>结果</label><textarea id="randOut" readonly spellcheck="false"></textarea></div>
+    </div>
+  </section>
+
+  <!-- 计时 -->
+  <section class="view" id="view-timer">
+    <div class="view-head"><span class="idx">08</span><h1>计时器</h1><p>正计时秒表 / 倒计时</p></div>
+    <div class="work col">
+      <div class="clock" id="clock">00:00:00</div>
+      <div class="timer-modes">
+        <button class="mode-btn active" data-mode="stopwatch">秒表</button>
+        <button class="mode-btn" data-mode="countdown">倒计时</button>
+      </div>
+      <div class="countdown-set" id="countdownSet" style="display:none"><label>分钟</label><input type="text" id="cdMin" value="5"></div>
+      <div class="toolbar center"><button class="btn primary" id="timerStart">开始</button><button class="btn" id="timerPause">暂停</button><button class="btn" id="timerReset">重置</button></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
